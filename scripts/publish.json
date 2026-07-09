@@ -1,0 +1,952 @@
+[
+  {
+    "src": "architects/Eureka.md",
+    "slug": "eureka",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/KAJIMA DESIGN.md",
+    "slug": "kajima-design",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/Klein Dytham architecture.md",
+    "slug": "klein-dytham-architecture",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/MOUNT FUJI ARCHITECTS STUDIO.md",
+    "slug": "mount-fuji-architects-studio",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/NTTファシリティーズ.md",
+    "slug": "ntt-facilities",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/SALHAUS.md",
+    "slug": "salhaus",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/SANAA.md",
+    "slug": "sanaa",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/STUDIO COCHI ARCHITECTS.md",
+    "slug": "studio-cochi-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/SUPPOSE.md",
+    "slug": "suppose-design-office",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/UDS.md",
+    "slug": "uds",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/VUILD.md",
+    "slug": "vuild",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/o+h.md",
+    "slug": "o-h",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/teco.md",
+    "slug": "teco",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/はりゅうウッドスタジオ.md",
+    "slug": "haryu-wood-studio",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/アトリエ・ワン.md",
+    "slug": "atelier-bow-wow",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/ウルトラスタジオ.md",
+    "slug": "ultra-studio",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/ツバメアーキテクツ.md",
+    "slug": "tsubame-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/ドットアーキテクツ.md",
+    "slug": "dot-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/ヨコミゾマコト.md",
+    "slug": "yokomizo-makoto",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/万代基介.md",
+    "slug": "mandai-motosuke",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/三分一博志.md",
+    "slug": "sambuichi-hiroshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/三宅正浩.md",
+    "slug": "miyake-masahiro",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/三家大地.md",
+    "slug": "mitsuya-taichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/三菱地所設計.md",
+    "slug": "mitsubishi-jisho-sekkei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/下川徹.md",
+    "slug": "shimokawa-toru",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/中山英之.md",
+    "slug": "nakayama-hideyuki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/中川エリカ.md",
+    "slug": "nakagawa-erika",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/中村好文.md",
+    "slug": "nakamura-yoshifumi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/中村拓志.md",
+    "slug": "nakamura-hiroshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/乃村工藝社.md",
+    "slug": "nomura-designers",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/久米設計.md",
+    "slug": "kume-sekkei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/乾久美子.md",
+    "slug": "inui-kumiko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/二俣公一.md",
+    "slug": "futatsumata-koichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/五十嵐淳.md",
+    "slug": "igarashi-jun",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/井上洋介.md",
+    "slug": "inoue-yosuke",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/仲俊治+宇野悠里.md",
+    "slug": "naka-uno",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/伊東豊雄.md",
+    "slug": "ito-toyo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/伊礼智.md",
+    "slug": "irei-satoshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/伊藤博之.md",
+    "slug": "ito-hiroyuki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/伊藤暁.md",
+    "slug": "ito-satoru",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/佐々木勝敏.md",
+    "slug": "sasaki-katsutoshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/佐藤総合計画.md",
+    "slug": "axs-satow",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/保坂猛.md",
+    "slug": "hosaka-takeshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/倉林貴彦.md",
+    "slug": "kurabayashi-takahiko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/元木大輔.md",
+    "slug": "ddaa",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/內藤廣.md",
+    "slug": "naito-hiroshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/八島正年+八島夕子.md",
+    "slug": "yashima-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/前田圭介.md",
+    "slug": "maeda-keisuke",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/北山恒.md",
+    "slug": "kitayama-ko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/千葉學.md",
+    "slug": "chiba-manabu",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/古森弘一.md",
+    "slug": "komori-koichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/古澤大輔.md",
+    "slug": "furusawa-daisuke",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/古谷デザイン.md",
+    "slug": "furuya-shunichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/古谷誠章.md",
+    "slug": "furuya-nobuaki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/吉村理.md",
+    "slug": "yoshimura-osamu",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/吉村靖孝.md",
+    "slug": "yoshimura-yasutaka",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/吉永規夫.md",
+    "slug": "yoshinaga-norio",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/坂牛卓.md",
+    "slug": "sakaushi-taku",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/坂茂.md",
+    "slug": "ban-shigeru",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/堀部安嗣.md",
+    "slug": "horibe-yasushi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/増田信吾+大坪克亘.md",
+    "slug": "masuda-otsubo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/大成建設.md",
+    "slug": "taisei-corporation",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/大林組.md",
+    "slug": "obayashi-corporation",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/大角雄三.md",
+    "slug": "osumi-yuzo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/奥野公章.md",
+    "slug": "okuno-kimiaki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/妹島和世.md",
+    "slug": "sejima-kazuyo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/宇野友明.md",
+    "slug": "uno-tomoaki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/安井建築設計事務所.md",
+    "slug": "yasui-architects-engineers",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/安藤忠雄.md",
+    "slug": "ando-tadao",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/宮城島崇人.md",
+    "slug": "miyagoshima-takahito",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/富永大毅+藤間弥恵.md",
+    "slug": "tatta",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/小堀哲夫.md",
+    "slug": "kobori-tetsuo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/小嶋一浩+赤松佳珠子.md",
+    "slug": "cat-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/山下設計.md",
+    "slug": "yamashita-sekkei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/山崎健太郎.md",
+    "slug": "yamazaki-kentaro",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/山田紗子.md",
+    "slug": "yamada-suzuko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/山田誠一.md",
+    "slug": "yamada-seiichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/岸本和彦.md",
+    "slug": "kishimoto-kazuhiko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/島田陽.md",
+    "slug": "shimada-yo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/川口通正.md",
+    "slug": "kawaguchi-michimasa",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/川島範久.md",
+    "slug": "kawashima-norihisa",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/川本敦史+川本まゆみ.md",
+    "slug": "ma-style-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/川辺直哉.md",
+    "slug": "kawabe-naoya",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/工藤浩平.md",
+    "slug": "kudo-kohei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/平瀬有人+平瀬祐子.md",
+    "slug": "hirase-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/平田晃久.md",
+    "slug": "hirata-akihisa",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/彦根アンドレア.md",
+    "slug": "held-andrea",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/成瀬・猪熊.md",
+    "slug": "naruse-inokuma",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/戸田建設.md",
+    "slug": "toda-corporation",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/手塚貴晴+手塚由比.md",
+    "slug": "tezuka-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/手嶋保.md",
+    "slug": "teshima-tamotsu",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/日建設計.md",
+    "slug": "nikken-sekkei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/日本設計.md",
+    "slug": "nihon-sekkei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/早草睦恵.md",
+    "slug": "cell-space",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/服部信康.md",
+    "slug": "hattori-nobuyasu",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/木村松本.md",
+    "slug": "kimura-matsumoto",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/末光弘和+末光陽子.md",
+    "slug": "suep",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/村山徹+加藤亜矢子.md",
+    "slug": "mtka",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/東畑建築事務所.md",
+    "slug": "tohata-architects-engineers",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/松井亮.md",
+    "slug": "matsui-ryo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/松島潤平.md",
+    "slug": "matsushima-jumpei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/柳原照弘.md",
+    "slug": "yanagihara-teruhiro",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/栗原健太郎+岩月美穂.md",
+    "slug": "studio-velocity",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/梓設計.md",
+    "slug": "azusa-sekkei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/森清敏+川村奈津子.md",
+    "slug": "mds",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/森田一弥.md",
+    "slug": "morita-kazuya",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/森田恭通.md",
+    "slug": "morita-yasumichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/槇総合計画事務所.md",
+    "slug": "maki-fumihiko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/横内敏人.md",
+    "slug": "yokouchi-toshito",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/横河健.md",
+    "slug": "yokogawa-ken",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/橋本夕紀夫.md",
+    "slug": "hashimoto-yukio",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/武井誠+鍋島千恵.md",
+    "slug": "tna",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/武田清明.md",
+    "slug": "takeda-kiyoaki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/武藤圭太郎.md",
+    "slug": "muto-keitaro",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/永山祐子.md",
+    "slug": "nagayama-yuko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/河合啓吾.md",
+    "slug": "kawai-keigo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/浅利幸男.md",
+    "slug": "love-architecture",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/浜田晶則.md",
+    "slug": "hamada-aki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/清水建設.md",
+    "slug": "shimizu-corporation",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/田根剛.md",
+    "slug": "tane-tsuyoshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/田辺雄之.md",
+    "slug": "tanabe-yuji",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/甲村健一.md",
+    "slug": "komura-kenichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/畑友洋.md",
+    "slug": "hata-tomohiro",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/畝森泰行.md",
+    "slug": "unemori-yasuyuki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/百枝優.md",
+    "slug": "momoeda-yu",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/矢部達也.md",
+    "slug": "yabe-tatsuya",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/石上純也.md",
+    "slug": "ishigami-junya",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/石井秀樹.md",
+    "slug": "ishii-hideki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/石川素樹.md",
+    "slug": "ishikawa-motoki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/石本建築事務所.md",
+    "slug": "ishimoto",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/神家昭雄.md",
+    "slug": "kamiya-akio",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/窪田勝文.md",
+    "slug": "kubota-katsufumi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/竹中工務店.md",
+    "slug": "takenaka-corporation",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/竹原義二.md",
+    "slug": "takehara-yoshiji",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/竹口健太郎+山本麻子.md",
+    "slug": "alphaville",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/篠崎弘之.md",
+    "slug": "shinozaki-hiroyuki",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/納谷学+納谷新.md",
+    "slug": "naya-architects",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/能作淳平.md",
+    "slug": "nosaku-junpei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/芦沢啓治.md",
+    "slug": "ishinomaki-laboratory",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/芦澤竜一.md",
+    "slug": "ashizawa-ryuichi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/若原一貴.md",
+    "slug": "wakahara-kazutaka",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/若松均.md",
+    "slug": "wakamatsu-hitoshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/藤原徹平.md",
+    "slug": "fujiwara-teppei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/藤本壯介.md",
+    "slug": "fujimoto-sou",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/藤村竜至.md",
+    "slug": "fujimura-ryuji",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/藤野高志.md",
+    "slug": "fujino-takashi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/西沢立衛.md",
+    "slug": "nishizawa-ryue",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/野沢正光.md",
+    "slug": "nozawa-masamitsu",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/長坂常.md",
+    "slug": "nagasaka-jo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/長谷川豪.md",
+    "slug": "hasegawa-go",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/関谷昌人.md",
+    "slug": "sekiya-masato",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/阿曽芙実.md",
+    "slug": "aso-fumi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/隈研吾.md",
+    "slug": "kuma-kengo",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/難波和彦.md",
+    "slug": "namba-kazuhiko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/青木弘司.md",
+    "slug": "aoki-koji",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/青木淳.md",
+    "slug": "aoki-jun",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/青木茂.md",
+    "slug": "refining-architecture",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/須藤剛.md",
+    "slug": "sudo-tsuyoshi",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/飯田善彦.md",
+    "slug": "iida-yoshihiko",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/香川貴範+岸上純子.md",
+    "slug": "spacespace",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/駒田剛司+駒田由香.md",
+    "slug": "komada-architects-office",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/高橋一平.md",
+    "slug": "takahashi-ippei",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/高野洋平+森田祥子.md",
+    "slug": "maru-architecture",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/魚谷繁礼.md",
+    "slug": "uoya-shigenori",
+    "kind": "architect"
+  },
+  {
+    "src": "architects/鹿島建設.md",
+    "slug": "kajima-corporation",
+    "kind": "architect"
+  },
+  {
+    "src": "concepts/中庭.md",
+    "slug": "nakaniwa",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/中間領域.md",
+    "slug": "in-between-zone",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/公共性.md",
+    "slug": "publicness",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/内外連続.md",
+    "slug": "inside-outside-continuity",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/半屋外.md",
+    "slug": "semi-outdoor",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/吹抜.md",
+    "slug": "fukinuke",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/土間.md",
+    "slug": "doma",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/地域再生.md",
+    "slug": "regional-revival",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/大屋根.md",
+    "slug": "oyane",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/改造・再生.md",
+    "slug": "renovation-regeneration",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/災害復興.md",
+    "slug": "disaster-recovery",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/緣側.md",
+    "slug": "engawa",
+    "kind": "concept"
+  },
+  {
+    "src": "concepts/通り庭.md",
+    "slug": "toriniwa",
+    "kind": "concept"
+  },
+  {
+    "src": "methods/DLT・CLT.md",
+    "slug": "dlt-clt",
+    "kind": "method"
+  },
+  {
+    "src": "methods/壁式RC.md",
+    "slug": "rc-wall",
+    "kind": "method"
+  },
+  {
+    "src": "methods/木格柵.md",
+    "slug": "wood-lattice",
+    "kind": "method"
+  },
+  {
+    "src": "methods/木造系統.md",
+    "slug": "timber-system",
+    "kind": "method"
+  },
+  {
+    "src": "methods/木造軸組.md",
+    "slug": "post-and-beam",
+    "kind": "method"
+  },
+  {
+    "src": "methods/混構造.md",
+    "slug": "hybrid-structure",
+    "kind": "method"
+  },
+  {
+    "src": "methods/清水混凝土.md",
+    "slug": "exposed-concrete",
+    "kind": "method"
+  },
+  {
+    "src": "methods/耐火木造.md",
+    "slug": "fire-resistant-timber",
+    "kind": "method"
+  },
+  {
+    "src": "methods/鋼骨造.md",
+    "slug": "steel-structure",
+    "kind": "method"
+  },
+  {
+    "src": "methods/集成材.md",
+    "slug": "glulam",
+    "kind": "method"
+  },
+  {
+    "src": "regions/海外作品.md",
+    "slug": "overseas-works",
+    "kind": "region"
+  },
+  {
+    "src": "types/圖書館.md",
+    "slug": "library",
+    "kind": "type"
+  }
+]

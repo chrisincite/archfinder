@@ -15,11 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = Path.home() / "Documents" / "archwiki" / "wiki"
 
-# ---- 發佈清單：新增詞條＝加一行（slug 純 ASCII 羅馬字）再重跑 ----
-PUBLISH = [
-    {"src": "concepts/緣側.md",     "slug": "engawa",             "kind": "concept"},
-    {"src": "architects/篠崎弘之.md", "slug": "shinozaki-hiroyuki", "kind": "architect"},
-]
+# ---- 發佈清單：scripts/publish.json（由 gen_slugs.py 產生，新增詞條＝重跑該腳本）----
+PUBLISH = json.loads((ROOT / "scripts" / "publish.json").read_text(encoding="utf-8"))
 
 KIND_LABEL = {"architect": "建築師", "concept": "空間概念", "method": "構法・材料",
               "region": "地域", "type": "類型", "work": "作品"}
@@ -60,7 +57,22 @@ def strip_private_sections(body):
         if not skip:
             out.append(line)
         # 保險：頁尾若還有其他內部區塊格式，於此擴充
-    return "\n".join(out)
+    return strip_inline_human_markers("\n".join(out))
+
+
+# 公開章節內文常見的「留待 🧑 核實」類註記詞（依長度排序，長的優先比對）
+_HUMAN_MARKER_WORDS = "查證|核實|留待|詳見|待驗收|待查|確認|區|見|補|查"
+
+
+def strip_inline_human_markers(text):
+    """剝除公開章節內文裡殘留的 🧑 人類策展註記（HARD GATE：不可外洩 🧑 標記）。"""
+    text = re.sub(r"（[^（）]*🧑[^（）]*）", "", text)
+    text = re.sub(r"\([^()]*🧑[^()]*\)", "", text)
+    text = re.sub(rf"(?:{_HUMAN_MARKER_WORDS})?\s*🧑\s*(?:{_HUMAN_MARKER_WORDS})?", "", text)
+    # 公開章節內文偶有殘留的內部管線用語（weaviate/wiki_stale.py 等）：整句剝除
+    text = re.sub(r"[^。！？]*(?:weaviate|wiki_stale\.py)[^。！？]*[。！？]?", "", text, flags=re.I)
+    text = re.sub(r"[ 　]{2,}", " ", text)
+    return text
 
 
 def esc(s):
@@ -70,12 +82,14 @@ def esc(s):
 def inline(s, pub_slugs):
     """行內 markdown → HTML（含 wikilink 與可公開性連結處理）。"""
     s = esc(s)
+    # 圖片引用一律剝除（可公開性 HARD GATE：誌面掃描圖不上站）
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
     # markdown 鏡像連結 ([名](../path/名.md)) → 整段剝除（由 wikilink 決定去留）
-    s = re.sub(r"\s*\(\[[^\]]+\]\(\.\.?/[^)]*\.md\)\)", "", s)
-    # /works/ 連結 → 純文字（作品頁不公開）
-    s = re.sub(r"\[([^\]]+)\]\(/works/[^)]*\)", r"\1", s)
+    s = re.sub(r"\s*\(\[.+?\]\(\.\.?/[^)]*\.md\)\)", "", s)
+    # /works/ 連結 → 純文字（作品頁不公開；標籤可能含巢狀方括號，故用非貪婪 .+?）
+    s = re.sub(r"\[(.+?)\]\(/works/[^)]*\)", r"\1", s)
     # 其餘指向 .md 的相對連結 → 純文字
-    s = re.sub(r"\[([^\]]+)\]\(\.\.?/[^)]*\.md\)", r"\1", s)
+    s = re.sub(r"\[(.+?)\]\(\.\.?/[^)]*\.md\)", r"\1", s)
     # wikilink：已發佈 → 連結；未發佈 → 虛線 span（詞條籌備中）
     def wl(m):
         target = m.group(1)
@@ -195,29 +209,41 @@ def main():
         pub_slugs[stem] = e["slug"]
 
     entries = []
+    failures = []
     (ROOT / "pages").mkdir(exist_ok=True)
     for e in PUBLISH:
-        text = (WIKI / e["src"]).read_text(encoding="utf-8")
-        fm, body = parse_frontmatter(text)
-        body = strip_private_sections(body)
-        display_title, body_html = md2html(body, pub_slugs)
-        (ROOT / "pages" / f'{e["slug"]}.html').write_text(
-            build_page(e, fm, display_title, body_html), encoding="utf-8")
-        entries.append({
-            "kind": e["kind"],
-            "title": fm.get("title", Path(e["src"]).stem),
-            "sub": display_title if display_title and display_title != fm.get("title") else "",
-            "desc": re.sub(r"\[\[[^\]]*?([^\]/|]+)\]\]", r"\1", fm.get("description", ""))[:150],
-            "tags": [],
-            "mags": [],  # 由作品卡回填
-            "page": f'pages/{e["slug"]}.html',
-            "sources": int(fm.get("source_count", 0) or 0),
-            "confidence": fm.get("confidence", ""),
-        })
-        print(f'  頁面 pages/{e["slug"]}.html ← {e["src"]}')
+        try:
+            text = (WIKI / e["src"]).read_text(encoding="utf-8")
+            fm, body = parse_frontmatter(text)
+            body = strip_private_sections(body)
+            display_title, body_html = md2html(body, pub_slugs)
+            (ROOT / "pages" / f'{e["slug"]}.html').write_text(
+                build_page(e, fm, display_title, body_html), encoding="utf-8")
+            entries.append({
+                "kind": e["kind"],
+                "title": fm.get("title", Path(e["src"]).stem),
+                "sub": display_title if display_title and display_title != fm.get("title") else "",
+                "desc": re.sub(r"\[\[[^\]]*?([^\]/|]+)\]\]", r"\1", fm.get("description", ""))[:150],
+                "tags": [],
+                "mags": [],  # 由作品卡回填
+                "page": f'pages/{e["slug"]}.html',
+                "sources": int(fm.get("source_count", 0) or 0),
+                "confidence": fm.get("confidence", ""),
+            })
+        except Exception as ex:
+            failures.append((e["src"], repr(ex)))
+            print(f'  !! 失敗 {e["src"]}：{ex!r}', file=sys.stderr)
+    print(f"  頁面產出 {len(entries)}/{len(PUBLISH)}（失敗 {len(failures)}）")
+    if failures:
+        print("  失敗清單：", file=sys.stderr)
+        for src, err in failures:
+            print(f"    {src}: {err}", file=sys.stderr)
 
-    # ---- 作品卡（試做期：works_sample.json；鋪開後改 Weaviate 匯出） ----
-    works = json.loads((ROOT / "scripts" / "works_sample.json").read_text(encoding="utf-8"))
+    # ---- 作品卡：優先用 Weaviate 全量匯出（works_full.json），未匯出前退回試做樣本 ----
+    works_path = ROOT / "scripts" / "works_full.json"
+    if not works_path.exists():
+        works_path = ROOT / "scripts" / "works_sample.json"
+    works = json.loads(works_path.read_text(encoding="utf-8"))
     wiki_mags = {}
     for w in works:
         mag = next((MAG_OF[k] for k in MAG_OF if w["origin"].startswith(k)), "")

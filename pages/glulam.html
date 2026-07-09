@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集成材(しゅうせいざい / glulam)｜日本建築 逆引き辭典</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf7ef; --paper-dark: #f2edde; --ink: #20222e; --ink-light: #565a6b;
+  --ink-faint: #9095a5; --indigo: #3a5fa8; --indigo-deep: #2b4880;
+  --vermilion: #d94f3d; --gold: #d9a441;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: "Noto Sans TC", sans-serif; line-height: 1.9; }
+.topbar { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid var(--paper-dark); background: rgba(250,247,239,.92); position: sticky; top: 0; backdrop-filter: blur(6px); z-index: 5; }
+.topbar a.back { font-family: "Fira Code", monospace; font-size: 13px; color: var(--indigo); text-decoration: none; }
+.topbar a.back:hover { color: var(--vermilion); }
+.topbar .site { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 15px; }
+article { max-width: 780px; margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font-family: "Noto Serif TC", serif; font-size: clamp(28px, 5vw, 40px); line-height: 1.4; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 32px; }
+.badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--indigo); }
+.badge.k-concept { background: var(--vermilion); }
+.badge.k-method { background: var(--gold); color: var(--ink); }
+.meta-item { font-family: "Fira Code", monospace; font-size: 12px; color: var(--ink-faint); }
+h2 { font-family: "Noto Serif TC", serif; font-size: 22px; margin: 44px 0 14px; padding-left: 12px; border-left: 4px solid var(--vermilion); }
+h3 { font-family: "Noto Serif TC", serif; font-size: 17px; margin: 28px 0 10px; }
+p { margin: 14px 0; }
+ul { margin: 14px 0 14px 1.4em; }
+li { margin: 8px 0; }
+blockquote { margin: 20px 0; padding: 14px 20px; background: var(--paper-dark); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; font-family: "Noto Serif TC", serif; }
+strong { color: var(--indigo-deep); }
+code { font-family: "Fira Code", monospace; font-size: .88em; background: var(--paper-dark); padding: 1px 6px; border-radius: 4px; }
+pre.diagram { overflow-x: auto; background: var(--paper-dark); padding: 18px; border-radius: 10px; font-family: "Fira Code", monospace; font-size: 12.5px; line-height: 1.7; margin: 20px 0; }
+.tbl-wrap { overflow-x: auto; margin: 20px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid var(--paper-dark); padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: var(--paper-dark); font-family: "Noto Serif TC", serif; }
+a.wl { color: var(--indigo); text-decoration: none; border-bottom: 1px solid var(--indigo); }
+a.wl:hover { color: var(--vermilion); border-color: var(--vermilion); }
+.wl.pending { color: var(--ink-light); border-bottom: 1px dashed var(--ink-faint); cursor: help; }
+.conf { font-size: 11px; font-family: "Fira Code", monospace; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 0 8px; margin-left: 4px; white-space: nowrap; }
+footer { max-width: 780px; margin: 0 auto; padding: 0 24px 60px; color: var(--ink-faint); font-size: 12.5px; border-top: 1px solid var(--paper-dark); padding-top: 20px; }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a class="back" href="../index.html">← 逆引き辭典</a>
+  <span class="site">日本建築檔案庫</span>
+</nav>
+<article>
+  <h1>集成材(しゅうせいざい / glulam)</h1>
+  <div class="meta"><span class="badge k-method">構法・材料</span><span class="meta-item">語料 13 件</span><span class="meta-item">編譯信心 高</span><span class="meta-item">編譯於 2026-06-21</span></div>
+  <blockquote><p>把小斷面挽き板層積膠合成的工程化木構件——比實木更穩定、更長、更可算，因此能做<strong>大跨距</strong>。它是 <a class="wl" href="timber-system.html">木造系統</a> 家譜裡「<strong>線材的工程化端</strong>」那一支：不靠大工継手的手藝(那是 <a class="wl" href="post-and-beam.html">木造軸組</a>)、也不把木當量產面板(那是 <a class="wl" href="dlt-clt.html">DLT・CLT</a>)，而是把木<strong>鋼骨化</strong>——以集成材組ラーメン/トラス/アーチ/張弦梁，撐起體育館・學校・機場・競技場的無柱大空間。兩條軸貫穿全部案例：<strong>跨距/規模</strong>(住宅尺度面材化 ←→ 90m 級超大跨)與<strong>材的取得</strong>(大斷面工程訂製材 ←→ 105mm 一般流通材重ね)。</p></blockquote>
+<h2>概觀</h2>
+<p>集成材在語料裡幾乎不是住宅的事——它是<strong>公共建築撐開大空間的構法</strong>。把挽き板乾燥、層積、膠合後，木材擺脫了天然節與裂的不確定性，得到「比實木更穩定的力學性能」，於是可以做出實木做不到的長跨與大斷面。本頁收的十三件 exemplar，類型清一色是體育館、競技場、機場航廈、小學、文化交流設施、職人訓練廳、商工會館——住宅幾乎缺席。這正呼應 <a class="wl" href="timber-system.html">木造系統</a> 母頁的判斷：<strong>木造的技術前沿在住宅以外</strong>，而集成材是把這個前沿撐起來的主力構件。</p>
+<p>判一個集成材案子站在哪，先看兩件事：<strong>跨多大</strong>(住宅面材化的數米 ←→ 體育館的 90m)、<strong>用什麼材</strong>(工廠訂製的粗大斷面集成材 ←→ 住宅用 105mm 角的一般流通材靠「重ね/合せ」湊性能)。這兩條軸把下面的路線張開。還有一個貫穿全部的隱藏主角：<strong>接合節點</strong>。集成材的「工程化」其實不在木材本身，而在它怎麼被接——金物隱藏的合せ梁、乾式可拆的ドリフトピン、摩擦壓接的切口嵌合、箱形鋼 Home Connector。木是被算出來的，節點是它能不能成立的關鍵。</p>
+<h2>兩條軸與集成材光譜(本 wiki 的座標)</h2>
+<pre class="diagram"> 90m 級超大跨(穹頂・張弦・複合)
+ ↑
+ 草薙体育館(90m 鋼+集成材輻射穹頂) 有明体操競技場(90m カラマツ張弦アーチ大梁)
+ ↑ 中大跨 拱/トラス 26-28m
+ 流山小學体育館(26m LVL+集成材アーチ)・KOGE LOOP(28/22m)・Brillia(菱形格網拱)
+大斷面工程訂製材 ←──────────┼──────────→ 一般流通材/標準化(重ね・定寸)
+ 岡山大學(300×600 柱列) ポラス訓練校(105mm 角 9 本重ね)
+ 富士山靜岡空港(9m杉ジョイスト 18.2m無大梁) 東京2020 Village Plaza(借木・乾式可拆)
+ ふみの森(120×240 連續サスペンアーチ桁) Brillia(同斷面菱形単元)
+ ↓ 面材化/壁體・立面格子
+ 加須美容室(130mm 集成材並排=牆即結構)・富岡商工會議所(杉集成材菱形格子立面兼結構)
+ ↓
+ 住宅/小尺度 面材化(數米跨)</pre>
+<ul><li><strong>跨距/規模軸</strong>：從加須美容室把集成材當「牆即結構即面」的數米尺度，一路爬到草薙体育館・有明的 90m。越往上走，純集成材越撐不住、越要與鋼複合(見跨案洞察)。</li><li><strong>材的取得軸</strong>：一端是工廠訂製的粗大斷面集成材(岡山大學 300×600 柱、靜岡空港 9m 杉材)；另一端刻意只用住宅市場買得到的一般流通材，靠「重ね/合せ/単元化」湊出大斷面性能(ポラス 105mm 角 9 本、Brillia 同斷面菱形単元)——這是集成材普及化、降成本的民主路線。</li></ul>
+<h2>路線：各解什麼題</h2>
+<h3>1. 90m 級超大跨——穹頂・張弦・木鋼複合</h3>
+<p>集成材最戲劇性的舞台。<a class="wl" href="naito-hiroshi.html">內藤廣</a> <strong>草薙総合運動場体育館</strong>(2015)以「跨距達 90 公尺」的圓弧穹頂重申木構的當代力量：外緣鋼骨水平環梁、內部等間距集成材桁條構成輻射狀肋骨、中央鋼節點匯流，是「鋼骨輻射桁架與集成木板的複合系統」。<a class="wl" href="nikken-sekkei.html">日建設計</a>+清水建設 <strong>有明体操競技場</strong>(奧運)則把 90m 跨距交給「6 條カラマツ集成材組合的張弦アーチ大梁」——兩根集成材以細鋼板與スリーブ夾鎖成「合せ梁」、做出「幾乎看不到金屬的木梁外觀」、下弦以高張力鋼索替代，リフトアップ工法分 5 回吊升至 26m 軒高。這一格的共同事實：<strong>90m 純木不可能，全是木鋼複合</strong>。</p>
+<h3>2. 中大跨——拱・トラス・標準化単元(22-28m)</h3>
+<p><a class="wl" href="nihon-sekkei.html">日本設計</a> <strong>流山おおぐろの森小學</strong>體育館以「LVL+集成材トラスアーチ」做出單道 26m 跨距(梁長 6,190mm、寬 910mm)；<a class="wl" href="nakamura-hiroshi.html">中村拓志</a> <strong>KOGE LOOP ARENA</strong> 兩座體育館屋頂以「LVL+集成材」大跨距方杌做出 28m 與 22m、串成無限符號。武松幸治 <strong>新豐洲 Brillia Running Stadium</strong> 走另一條路：把拱拆成「集成材構成的菱形單元、每個四根木桿件+端部同規格金屬接點」，工廠預組平面板片→現場吊裝鉸接→整體張拉——用<strong>標準化単元</strong>達成「可實現的木構菱形拱」。</p>
+<h3>3. 面材化屋根——ジョイスト・連續桁(16-18m，無大梁)</h3>
+<p>不靠粗大主樑、而把屋頂攤成密排的中小斷面集成材。<a class="wl" href="ban-shigeru.html">坂茂</a> <strong>富士山靜岡空港</strong>把「9m 靜岡縣產杉集成材以 700mm 節距並列成主向ジョイスト」、直交向僅以最小鋼骨ハイブリッドトラス連接、靠箱形鋼「Home Connector」接頭組成單向連續 18,200mm 的「無大梁」屋頂，把可視屋頂面全讓給木。内田文雄 <strong>ふみの森もてぎ</strong>以「連續サスペンアーチ桁構造」、屋頂部材全統一為 120×240mm 小斷面集成材、接合處「15mm 切口互相嵌合、以摩擦/壓接傳力」，在不依賴大斷面樑下達成 16.2m 無柱跨度。</p>
+<h3>4. 柱列・立面格子——把集成材當「可見的秩序」</h3>
+<p>集成材不只藏在屋頂，也當外露的空間骨幹。<a class="wl" href="kuma-kengo.html">隈研吾</a>+清水建設 <strong>岡山大學共育共創コモンズ</strong>以「300×600mm 大斷面集成材柱、約 1.8m 間距、從一樓延伸到屋頂簷下」構成一道強烈的「木造柱廊」。手塚貴晴+大野博史 <strong>富岡商工會議所</strong>把「杉木集成材菱形格子立面」做成既是裝飾也是結構網、每個菱形邊長 1.5-2m 嵌玻璃、搭內部鋼骨補強提供耐震剛度——立面即結構。</p>
+<h3>5. 面材化/壁體——集成材當「牆」</h3>
+<p>最反直覺的一支：把集成材厚板並排當承重牆。原田真宏+原田麻魚/<a class="wl" href="mount-fuji-architects-studio.html">MOUNT FUJI ARCHITECTS STUDIO</a> <strong>加須美容室</strong>把「130 毫米厚、跨距約 4 米的集成材並排組合，讓它們既扮演牆面、也承擔屋頂荷重」——「牆即是結構、結構即是面」。這支與 <a class="wl" href="dlt-clt.html">DLT・CLT</a> 的面材化哲學相通，但用的是線材級集成材厚板而非交叉層積板。</p>
+<h3>6. 一般流通材/標準化——集成材的民主路線</h3>
+<p>刻意不訂製大斷面、只用住宅市場的流通材。ポラテック <strong>ポラス建築技術訓練校</strong>「以一般仕様的 105mm 角集成材 9 本重ね的合せ材、梁也以 105mm 幅為基本」，靠「合せ材・重ね材」達到「與大斷面集成材同等的構造性能」、且能用住宅用プレカット機加工。<a class="wl" href="nikken-sekkei.html">日建設計</a> <strong>東京 2020 選手村 Village Plaza</strong>向 63 個自治體「借木」、統一三種構造材寸法、節點採「ボルト+ドリフトピン+ユニバーサルノード」乾式組合容許 ±1～2mm 誤差——為的是<strong>賽後拆解回送各地</strong>。標準化解的是成本、普及、可逆三件事。</p>
+<h2>跨案洞察</h2>
+<ul><li><strong>集成材解的核心題=「比實木更穩定、可做大跨」，所以它屬於公共建築而非住宅。</strong> 十三件 exemplar 沒有一件是住宅：體育館、競技場、機場、小學、文化設施。集成材是把 <a class="wl" href="timber-system.html">木造系統</a> 母頁所說「木造前沿在住宅以外」具體撐起來的構件——住宅那格留給 <a class="wl" href="post-and-beam.html">木造軸組</a> 的大工手藝。</li><li><strong>接合節點才是集成材的「工程」所在，木材本身只是被算出來的線材。</strong> 同樣是集成材，決勝在怎麼接：草薙/有明把金物藏進「合せ梁」求純木外觀、Village Plaza 用乾式ドリフトピン求可拆、ふみの森用 15mm 切口摩擦壓接、靜岡空港用箱形鋼 Home Connector。讀一個集成材案，看節點比看木材更能判斷它在解什麼題。</li><li><strong>90m 級大跨幾乎都是木鋼複合，純集成材有其上限。</strong> 草薙(鋼環梁+集成材肋)、有明(鋼索下弦+集成材上弦)、靜岡空港(鋼トラス直交+集成材ジョイスト)、流山(LVL+集成材)——越往超大跨走，集成材越要與鋼合流。這條線與 <a class="wl" href="hybrid-structure.html">混構造</a> 同源：大跨的木造，本質上常是木鋼混構的另一個名字。<span class="conf">信心：中——此為跨案觀察，非逐案統計</span></li><li><strong>集成材分裂成「大斷面工程訂製」與「一般流通材標準化」兩條成本路線，且並存。</strong> 岡山大學 300×600 的訂製粗柱，與 ポラス 105mm 角 9 本重ね、Brillia 同斷面菱形単元，是對「怎麼把木做大」的兩種相反答案：前者靠工廠製大材，後者靠把小材系統化組合。標準化路線(借木可拆的 Village Plaza、定寸単元的 Brillia)是集成材走向普及與循環的關鍵。</li><li><strong>集成材 vs CLT/DLT=線材 vs 面材的工業化分岔。</strong> 兩者同屬「工業化木材」、都在 <a class="wl" href="timber-system.html">木造系統</a> 譜系上，但集成材走「樑柱/ラーメン/トラス/拱」的線材路線解大跨，CLT/DLT 走「板取代柱樑」的面材路線解量產組裝。判一個工業化木構案先分它是線還是面。</li></ul>
+<h2>代表案例(語料內 exemplar，跨六路線)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>作品</th><th>建築師</th><th>路線</th><th>出處</th><th>構法重點</th></tr></thead><tbody>
+<tr><td>草薙総合運動場体育館</td><td><a class="wl" href="naito-hiroshi.html">內藤廣</a></td><td>90m 超大跨(穹頂)</td><td>新建築201505</td><td>90m 鋼環梁+集成材輻射肋複合穹頂</td></tr>
+<tr><td>有明体操競技場</td><td><a class="wl" href="nikken-sekkei.html">日建設計</a>+清水建設</td><td>90m 超大跨(張弦)</td><td>新建築202111</td><td>カラマツ集成材合せ梁張弦アーチ、鋼索下弦</td></tr>
+<tr><td>流山おおぐろの森小學</td><td><a class="wl" href="nihon-sekkei.html">日本設計</a></td><td>中大跨(トラスアーチ)</td><td>新建築202111</td><td>體育館 26m LVL+集成材アーチ、校舍木造柱梁</td></tr>
+<tr><td>KOGE LOOP ARENA</td><td><a class="wl" href="nakamura-hiroshi.html">中村拓志</a></td><td>中大跨(方杌)</td><td>新建築202407</td><td>雙體育館 28/22m LVL+集成材、木板吸音</td></tr>
+<tr><td>新豐洲 Brillia Running Stadium</td><td>武松幸治+E.P.A</td><td>標準化単元(拱)</td><td>新建築201703</td><td>集成材菱形單元+同規格金屬接點、整體張拉</td></tr>
+<tr><td>富士山靜岡空港</td><td><a class="wl" href="ban-shigeru.html">坂茂</a></td><td>面材化(ジョイスト)</td><td>新建築202111</td><td>9m 杉集成材 700mm 節距、Home Connector、18.2m 無大梁</td></tr>
+<tr><td>ふみの森もてぎ</td><td>内田文雄+龍環境計画</td><td>面材化(連續桁)</td><td>新建築201705</td><td>120×240 小斷面連續サスペンアーチ桁、16.2m 摩擦壓接</td></tr>
+<tr><td>岡山大學共育共創コモンズ</td><td><a class="wl" href="kuma-kengo.html">隈研吾</a>+清水建設</td><td>柱列(柱廊)</td><td>新建築202304</td><td>300×600 大斷面集成材柱列、1.8m 間距、鋼骨大梁出挑 3m</td></tr>
+<tr><td>富岡商工會議所</td><td>手塚貴晴+大野博史</td><td>立面格子(兼結構)</td><td>新建築201810</td><td>杉集成材菱形格子立面=結構網+內部鋼骨耐震</td></tr>
+<tr><td>加須美容室</td><td>MOUNT FUJI ARCHITECTS</td><td>面材化(壁體)</td><td>新建築201403</td><td>130mm 厚集成材並排=牆即結構即面、ベイマツ</td></tr>
+<tr><td>ポラス建築技術訓練校</td><td>ポラテック+大湖正之</td><td>一般流通材(重ね)</td><td>新建築201611</td><td>105mm 角 9 本重ね合せ材達大斷面性能、住宅プレカット</td></tr>
+<tr><td>東京2020 Village Plaza</td><td><a class="wl" href="nikken-sekkei.html">日建設計</a></td><td>一般流通材(可拆)</td><td>新建築202105</td><td>63 自治體借木、三種寸法、乾式ドリフトピン賽後回送</td></tr>
+<tr><td>守谷市立守谷小學</td><td>レーモンド設計事務所</td><td>校園木造(桁架)</td><td>新建築201306</td><td>集成材方杖梁/真束樑桁架+燃エンウッド耐火柱+RC 防火分區</td></tr>
+</tbody></table></div>
+<h2>連結</h2>
+<ul><li><strong>母頁/家譜</strong>:<a class="wl" href="timber-system.html">木造系統</a>——本頁是其「集成材ラーメン/大跨」一支的展開。</li><li><strong>姊妹構法</strong>:<a class="wl" href="post-and-beam.html">木造軸組</a>(線材×手工端)・<a class="wl" href="dlt-clt.html">DLT・CLT</a>(面材工業化端)・<a class="wl" href="hybrid-structure.html">混構造</a>(大跨幾乎都木鋼複合)・<a class="wl" href="steel-structure.html">鋼骨造</a>(複合中的鋼一側)・<a class="wl" href="fire-resistant-timber.html">耐火木造</a></li><li><strong>概念</strong>:<span class="wl pending" title="詞條籌備中">地域材</span>(借木/縣產材)・<span class="wl pending" title="詞條籌備中">材料表現</span>・<a class="wl" href="disaster-recovery.html">災害復興</a></li><li><strong>建築師</strong>:<a class="wl" href="naito-hiroshi.html">內藤廣</a>・<a class="wl" href="ban-shigeru.html">坂茂</a>・<a class="wl" href="kuma-kengo.html">隈研吾</a>・<a class="wl" href="nakamura-hiroshi.html">中村拓志</a>・<a class="wl" href="nikken-sekkei.html">日建設計</a>・<a class="wl" href="nihon-sekkei.html">日本設計</a></li></ul>
+</article>
+<footer>
+  本頁為 AI 跨案例編譯的原創詮釋內容（非雜誌原文），語料來自日本建築雜誌公開發表之作品資訊；文中「⟨信心⟩」標記為編譯把握度的誠實揭露。虛線詞條＝籌備中。<br>
+  © CHRIS OS — 1 person ＋ AI ＝ 1 studio・<a class="wl" href="https://chrisincite.github.io/">chrisincite.github.io</a>
+</footer>
+</body>
+</html>
