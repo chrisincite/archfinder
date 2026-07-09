@@ -5,8 +5,9 @@
 讀 archwiki 的 wiki 理解頁 md → 剝除非公開區塊（🧑 人類策展、compiled_from、/works/ 連結）
 → 轉 HTML 詳細頁 → 連同作品 metadata 卡注入 index.html 的 DATA 區塊。
 
-用法：python3 scripts/build.py
+用法：python3 scripts/build.py [--works-limit N]
 """
+import argparse
 import json
 import re
 import sys
@@ -200,6 +201,11 @@ def build_page(entry, fm, display_title, body_html):
 
 def main():
     global PAGE_TMPL
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--works-limit", type=int, default=None,
+                         help="本機測試用：只取前 N 筆作品卡（省略＝全量）")
+    args = parser.parse_args()
+
     PAGE_TMPL = (ROOT / "templates" / "page.html").read_text(encoding="utf-8")
 
     pub_slugs = {}
@@ -244,10 +250,15 @@ def main():
     if not works_path.exists():
         works_path = ROOT / "scripts" / "works_sample.json"
     works = json.loads(works_path.read_text(encoding="utf-8"))
+    if args.works_limit:
+        works = works[:args.works_limit]
     wiki_mags = {}
     for w in works:
         mag = next((MAG_OF[k] for k in MAG_OF if w["origin"].startswith(k)), "")
-        rel_slug = w.get("related", "")
+        rel_slugs = w.get("related")
+        if rel_slugs is None:  # 舊試做樣本格式（單一字串）回退相容
+            rel_slugs = [w["related"]] if w.get("related") else []
+        rel_titles = w.get("relatedTitles") or ([w["relatedTitle"]] if w.get("relatedTitle") else [])
         entries.append({
             "kind": "work",
             "title": w["title"],
@@ -256,11 +267,11 @@ def main():
             "designer": w["designer"],
             "origin": w["origin"],
             "mags": [mag] if mag else [],
-            "related": rel_slug,
-            "relatedTitle": w.get("relatedTitle", ""),
+            "related": rel_slugs,
+            "relatedTitles": rel_titles,
         })
-        if rel_slug:
-            wiki_mags.setdefault(rel_slug, set()).add(mag)
+        for slug in rel_slugs:
+            wiki_mags.setdefault(slug, set()).add(mag)
     for ent in entries:
         if ent.get("page"):
             slug = Path(ent["page"]).stem
