@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本建築 逆引き辭典｜CHRIS OS</title>
+<meta name="description" content="想看什麼→從這裡進：日本建築雜誌檔案的反查辭典。建築師、空間概念、構法與作品卡片，faceted 瀏覽。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf7ef; --paper-dark: #f2edde; --ink: #20222e; --ink-light: #565a6b;
+  --ink-faint: #9095a5; --indigo: #3a5fa8; --indigo-deep: #2b4880;
+  --vermilion: #d94f3d; --gold: #d9a441;
+  --card-bg: #fffdf8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: "Noto Sans TC", sans-serif; line-height: 1.75; }
+
+/* ---- topbar ---- */
+.topbar { display: flex; align-items: center; gap: 16px; padding: 14px 28px; border-bottom: 1px solid var(--paper-dark); background: rgba(250,247,239,.92); position: sticky; top: 0; backdrop-filter: blur(6px); z-index: 20; }
+.brand { display: flex; align-items: baseline; gap: 12px; }
+.brand .site { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 17px; }
+.brand .site em { font-style: normal; color: var(--vermilion); }
+.brand .upd { font-family: "Fira Code", monospace; font-size: 11px; color: var(--ink-faint); }
+.topbar .links { margin-left: auto; display: flex; gap: 18px; font-size: 13px; }
+.topbar .links a { color: var(--ink-light); text-decoration: none; }
+.topbar .links a:hover { color: var(--vermilion); }
+
+/* ---- layout ---- */
+.layout { display: grid; grid-template-columns: 224px 1fr; gap: 28px; max-width: 1240px; margin: 0 auto; padding: 28px; align-items: start; }
+
+/* ---- sidebar ---- */
+.side { background: var(--card-bg); border: 1px solid var(--paper-dark); border-radius: 14px; padding: 18px 10px; position: sticky; top: 76px; }
+.side h2 { font-family: "Fira Code", monospace; font-size: 11px; letter-spacing: .12em; color: var(--ink-faint); padding: 0 12px 10px; font-weight: 500; }
+.side button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left; padding: 9px 12px; border-radius: 9px; font-family: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+.side button .ico { width: 18px; text-align: center; color: var(--ink-faint); font-size: 13px; }
+.side button .cnt { margin-left: auto; font-family: "Fira Code", monospace; font-size: 12px; color: var(--ink-faint); }
+.side button:hover { background: var(--paper-dark); }
+.side button.on { background: #f7e8e4; color: var(--vermilion); font-weight: 700; }
+.side button.on .ico, .side button.on .cnt { color: var(--vermilion); }
+.side .hint { font-size: 11.5px; color: var(--ink-faint); padding: 12px 12px 2px; line-height: 1.6; }
+
+/* ---- main ---- */
+.searchbar { display: flex; gap: 10px; align-items: center; }
+.searchbox { flex: 1; display: flex; align-items: center; gap: 10px; background: var(--card-bg); border: 1px solid var(--paper-dark); border-radius: 12px; padding: 11px 16px; }
+.searchbox input { flex: 1; border: 0; background: none; outline: none; font-family: inherit; font-size: 15px; color: var(--ink); }
+.searchbox input::placeholder { color: var(--ink-faint); }
+.searchbox .glass { color: var(--ink-faint); }
+.hits { font-family: "Fira Code", monospace; font-size: 13px; color: var(--ink-light); white-space: nowrap; }
+.clearbtn { border: 1px solid var(--paper-dark); background: var(--card-bg); border-radius: 10px; padding: 9px 16px; font-family: inherit; font-size: 13px; cursor: pointer; color: var(--ink-light); }
+.clearbtn:hover { color: var(--vermilion); border-color: var(--vermilion); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.chip { border: 1px solid var(--paper-dark); background: var(--card-bg); border-radius: 10px; padding: 6px 16px; font-family: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; color: var(--ink); }
+.chip:hover { border-color: var(--vermilion); }
+.chip.on { background: var(--vermilion); border-color: var(--vermilion); color: #fff; font-weight: 700; }
+
+.finder-head { display: flex; align-items: end; gap: 14px; margin: 20px 0 16px; }
+.finder-head .kicker { font-family: "Fira Code", monospace; font-size: 11px; letter-spacing: .14em; color: var(--vermilion); }
+.finder-head h1 { font-family: "Noto Serif TC", serif; font-size: clamp(20px, 3vw, 26px); line-height: 1.3; }
+.finder-head select { margin-left: auto; border: 1px solid var(--paper-dark); background: var(--card-bg); border-radius: 10px; padding: 7px 12px; font-family: inherit; font-size: 13px; color: var(--ink-light); }
+
+/* ---- cards ---- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; background: var(--card-bg); border: 1px solid var(--paper-dark); border-radius: 14px; padding: 18px 18px 14px; transition: transform .18s, box-shadow .18s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(32,34,46,.08); }
+.card .head { display: flex; align-items: start; gap: 10px; }
+.card h3 { font-family: "Noto Serif TC", serif; font-size: 16.5px; line-height: 1.5; flex: 1; }
+.badge { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; background: var(--indigo); margin-top: 3px; }
+.badge.k-concept { background: var(--vermilion); }
+.badge.k-method { background: var(--gold); color: var(--ink); }
+.badge.k-work { background: var(--paper-dark); color: var(--ink-light); }
+.usebox { margin: 12px 0 10px; background: #fdf1ea; border-left: 3px solid var(--vermilion); border-radius: 0 8px 8px 0; padding: 8px 12px; }
+.usebox .u { font-family: "Fira Code", monospace; font-size: 10px; letter-spacing: .14em; color: var(--vermilion); }
+.usebox .v { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 15px; }
+.card .desc { font-size: 13.5px; color: var(--ink-light); flex: 1; }
+.card .tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag { font-family: "Fira Code", monospace; font-size: 11px; background: var(--paper-dark); color: var(--ink-light); border-radius: 6px; padding: 2px 8px; }
+a.tag.rel { background: #eef2fa; color: var(--indigo); text-decoration: none; }
+a.tag.rel:hover { background: var(--indigo); color: #fff; }
+.card .foot { display: flex; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--paper-dark); font-family: "Fira Code", monospace; font-size: 11px; color: var(--ink-faint); }
+.card .foot .go { margin-left: auto; }
+a.detail { font-family: "Noto Sans TC", sans-serif; font-size: 13px; font-weight: 700; color: var(--vermilion); text-decoration: none; border: 1px solid var(--vermilion); border-radius: 8px; padding: 4px 14px; }
+a.detail:hover { background: var(--vermilion); color: #fff; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--ink-faint); padding: 60px 0; font-size: 14px; }
+
+.note { margin: 34px 0 10px; font-family: "Fira Code", monospace; font-size: 12px; color: var(--ink-faint); }
+footer.pagefoot { max-width: 1240px; margin: 0 auto; padding: 10px 28px 60px; color: var(--ink-faint); font-size: 12.5px; }
+footer.pagefoot a { color: var(--indigo); text-decoration: none; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  .side h2, .side .hint { display: none; }
+  .side button { width: auto; }
+  .side button .cnt { margin-left: 6px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="brand">
+    <span class="site">🏛️ 日本建築 <em>逆引き</em>辭典</span>
+    <span class="upd" id="upd">試做版</span>
+  </div>
+  <div class="links">
+    <a href="https://chrisincite.github.io/" target="_blank" rel="noopener">CHRIS OS ↗</a>
+    <a href="https://github.com/chrisincite" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <aside class="side" id="side"><!-- JS 生成分類鈕 --></aside>
+
+  <main>
+    <div class="searchbar">
+      <div class="searchbox">
+        <span class="glass">🔍</span>
+        <input id="q" type="search" placeholder="例：緣側、木構、篠崎、長照、宇都宮…">
+      </div>
+      <span class="hits" id="hits"></span>
+      <button class="clearbtn" id="clear">清除</button>
+    </div>
+
+    <div class="chips" id="chips"><!-- JS 生成雜誌 chips --></div>
+
+    <div class="finder-head">
+      <div>
+        <div class="kicker">FUNCTION FINDER</div>
+        <h1>想看什麼 → 從這裡進</h1>
+      </div>
+      <select id="sort">
+        <option value="rec">推薦順</option>
+        <option value="new">作品年代 新→舊</option>
+        <option value="old">作品年代 舊→新</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="note">// 試做階段：先鋪 2 個詳細頁＋22 張作品卡驗證架構——全量為理解頁 190 篇＋作品 7,000 餘件。</p>
+  </main>
+</div>
+
+<footer class="pagefoot">
+  理解頁為 AI 跨案例編譯的原創詮釋（非雜誌原文）；作品卡僅列公開發表之作品資訊。
+  © CHRIS OS — 1 person ＋ AI ＝ 1 studio・<a href="https://chrisincite.github.io/">chrisincite.github.io</a>
+</footer>
+
+<script>
+/*__DATA_START__*/const DATA = [{"kind": "concept", "title": "緣側", "sub": "緣側(えんがわ)", "desc": "沿建築外緣展開的線性過渡帶——屋簷之下、可坐臥滯留的那條『邊』。它是 中間領域 家族裡最典型的傳統構件，獨特內核是『邊緣性・線性・可坐臥滯留』，與土間(穿鞋的地坪)、通り庭(貫穿的線性土間)、中庭(被圍合的庭)分工。兩軸貫穿全部案例：取向(傳統的內外緩衝・與庭對話 ←→ 當代的對外開放・公共界面)與", "tags": [], "mags": ["jt", "sk", "st"], "page": "pages/engawa.html", "sources": 14, "confidence": "high"}, {"kind": "architect", "title": "篠崎弘之", "sub": "", "desc": "以東京為據點的結構型作家：每一件作品都從一套可被命名、可被反覆的「構法系統」長出空間——層疊棚床、Y字木柱、交叉拱牆、三明治懸臂板、混凝土磚組積——把狹小都市基地與小尺度公共空間都當成「以最小單位反覆而成的開放框架」，近年更把這套「最小介入、最大開放」的手感放大到森林美術館與舊通信局舍的街角再生。", "tags": [], "mags": ["jt", "sk"], "page": "pages/shinozaki-hiroyuki.html", "sources": 8, "confidence": "medium"}, {"kind": "work", "title": "川越の家", "sub": "", "desc": "內なる縁側：挑高光池旁壓低 2.1m 的安靜可坐角落", "designer": "手嶋保建築事務所", "origin": "住宅特集201206", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "法連町の家", "sub": "", "desc": "兩道緣側：外側木甲板日常＋內側發光織品迴廊非日常", "designer": "佐佐木勝敏建築設計事務所", "origin": "住宅特集201607", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "縁", "sub": "", "desc": "立體之緣：無死路平面把緣側垂直展開成屋頂露台回遊", "designer": "彦根アンドレア", "origin": "住宅特集201610", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "晒屋町の長屋群", "sub": "", "desc": "共有緣側：各戶緣側＋共有路地視為一個街區整體再生", "designer": "魚谷繁礼建築研究所", "origin": "新建築201702", "mags": ["sk"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "4つの矩形", "sub": "", "desc": "風除室放大：把寒地防寒緩衝放大成雙方向的中間領域", "designer": "五十嵐淳建築設計事務所", "origin": "住宅特集201801", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "那須の長屋", "sub": "", "desc": "大屋頂下緣側帶承接四代七口與田園，軒高隨屋面起伏", "designer": "針谷將史建築設計事務所", "origin": "住宅特集201810", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "井田坂の住宅", "sub": "", "desc": "持合木構架於擋土牆上、緣側式開放面坡地", "designer": "ノウサクジュンペイアーキテクツ", "origin": "住宅特集201904", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "大幸の舎", "sub": "", "desc": "廣縁：把過渡用緣側升格為可真正停留的場所", "designer": "服部信康建築設計事務所", "origin": "住宅特集202109", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "中央公園／Enlee", "sub": "", "desc": "庭先グラデーション：縁側／デッキ／軒下／玻璃多重漸層邊界", "designer": "Studio Tokyo West", "origin": "商店建築202109", "mags": ["st"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "土生公民館", "sub": "", "desc": "多向緣側：廊道一側朝海一側朝山、轉身切換視野", "designer": "赤松佳珠子＋大村真也／CAt", "origin": "新建築202110", "mags": ["sk"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "酒チャンス", "sub": "", "desc": "街道縁側：9.32㎡ 殘地抬升 330mm、半在內半在外接社區記憶", "designer": "T+A Architects", "origin": "商店建築202205", "mags": ["st"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "52間の縁側", "sub": "", "desc": "52 間長照長廊：每約 4m 設停留點、南面全開朝原野", "designer": "山﨑健太郎デザインワークショップ", "origin": "新建築202301", "mags": ["sk"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "RE", "sub": "", "desc": "回遊式外緣：各室環繞中央庭、沿緣側般外緣走廊踏出室外", "designer": "渡辺真理＋木下庸子／ADH", "origin": "住宅特集202309", "mags": ["jt"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "丸北ラウンジ", "sub": "", "desc": "大堂縁側：沿玻璃 facade 設 35m 木造緣側當街與大樓的緩衝層", "designer": "メック・デザイン・インターナショナル", "origin": "商店建築202506", "mags": ["st"], "related": "engawa", "relatedTitle": "緣側"}, {"kind": "work", "title": "HOUSE T", "sub": "", "desc": "都心 70㎡：十字錯位水平棚床編成的立體單室（東京都品川區）", "designer": "篠崎弘之建築設計事務所", "origin": "住宅特集201302", "mags": ["jt"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "House H", "sub": "", "desc": "八根 Y 字木柱以高度變化分節連續空間（千葉県松戸市）", "designer": "篠崎弘之建築設計事務所", "origin": "住宅特集201306", "mags": ["jt"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "House I", "sub": "", "desc": "變形八角＋交叉拱牆＋大谷石外皮回應三方鄰界（宇都宮市）", "designer": "篠崎弘之建築設計事務所", "origin": "住宅特集201503", "mags": ["jt"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "House S", "sub": "", "desc": "三明治構造木板懸臂：外簡內繁的錯層木架構（埼玉縣）", "designer": "篠崎弘之建築設計事務所", "origin": "住宅特集201504", "mags": ["jt"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "House B", "sub": "", "desc": "混凝土磚井桁組積的「可成長住宅」（新潟市・豪雪地）", "designer": "篠崎弘之建築設計事務所", "origin": "住宅特集201611", "mags": ["jt"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "門前仲町の集合住宅", "sub": "", "desc": "外保留町家紋理、內當代化的深川集合住宅（東京都江東區）", "designer": "篠崎弘之建築設計事務所", "origin": "新建築201908", "mags": ["sk"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "那須の森と美術館（NULA art Museum）", "sub": "", "desc": "白色簡屋＋躙口式入口：設計者退到背景、讓自然與藝術成主角（那須町）", "designer": "篠崎弘之建築設計事務所", "origin": "新建築202503", "mags": ["sk"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}, {"kind": "work", "title": "HAROW", "sub": "", "desc": "舊 NTT 局舍街角開放＋九個可拆解貨櫃街道家具（宮崎市）", "designer": "篠崎弘之建築設計事務所", "origin": "新建築202505", "mags": ["sk"], "related": "shinozaki-hiroyuki", "relatedTitle": "篠崎弘之"}];/*__DATA_END__*/
+
+const KINDS = [
+  { id: "all",       label: "全部",        ico: "▦" },
+  { id: "architect", label: "建築師",      ico: "𝑨" },
+  { id: "concept",   label: "空間概念",    ico: "◐" },
+  { id: "method",    label: "構法・材料",  ico: "⌂" },
+  { id: "region",    label: "地域",        ico: "◎" },
+  { id: "type",      label: "類型",        ico: "▤" },
+  { id: "work",      label: "作品",        ico: "▣" },
+];
+const MAGS = [
+  { id: "all", label: "全雜誌" },
+  { id: "sk",  label: "新建築" },
+  { id: "jt",  label: "住宅特集" },
+  { id: "st",  label: "商店建築" },
+];
+const state = { kind: "all", mag: "all", q: "", sort: "rec" };
+
+function counts() {
+  const c = { all: DATA.length };
+  for (const k of KINDS.slice(1)) c[k.id] = DATA.filter(d => d.kind === k.id).length;
+  return c;
+}
+
+function renderSide() {
+  const c = counts();
+  document.getElementById("side").innerHTML =
+    '<h2>カテゴリ</h2>' +
+    KINDS.map(k =>
+      `<button data-k="${k.id}" class="${state.kind === k.id ? "on" : ""}">
+         <span class="ico">${k.ico}</span>${k.label}<span class="cnt">${c[k.id] ?? 0}</span>
+       </button>`).join("") +
+    '<p class="hint">理解頁＝AI 跨案編譯的詮釋；作品卡＝公開作品資訊。</p>';
+}
+
+function renderChips() {
+  document.getElementById("chips").innerHTML = MAGS.map(m =>
+    `<button class="chip ${state.mag === m.id ? "on" : ""}" data-m="${m.id}">${m.label}</button>`).join("");
+}
+
+function match(d) {
+  if (state.kind !== "all" && d.kind !== state.kind) return false;
+  if (state.mag !== "all" && !(d.mags || []).includes(state.mag)) return false;
+  if (state.q) {
+    const hay = [d.title, d.sub, d.desc, d.designer, d.origin, d.relatedTitle].join(" ").toLowerCase();
+    if (!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+
+function yearOf(d) { const m = (d.origin || "").match(/(\d{6})/); return m ? +m[1] : 0; }
+
+function card(d) {
+  if (d.kind === "work") {
+    return `<div class="card">
+      <div class="head"><h3>${d.title}</h3><span class="badge k-work">作品</span></div>
+      <div class="usebox"><div class="u">ARCHITECT</div><div class="v">${d.designer}</div></div>
+      <p class="desc">${d.desc}</p>
+      <div class="tagrow"><span class="tag">${d.origin}</span>${
+        d.related ? `<a class="tag rel" href="pages/${d.related}.html">逆引き→ ${d.relatedTitle}</a>` : ""
+      }</div>
+    </div>`;
+  }
+  const kindLabel = (KINDS.find(k => k.id === d.kind) || {}).label || d.kind;
+  const confZh = { high: "高", medium: "中", low: "低" }[d.confidence] || "";
+  return `<div class="card">
+    <div class="head"><h3>${d.title}</h3><span class="badge k-${d.kind}">${kindLabel}</span></div>
+    <div class="usebox"><div class="u">READ</div><div class="v">${d.sub || d.title}</div></div>
+    <p class="desc">${d.desc}…</p>
+    <div class="foot">語料 ${d.sources} 件${confZh ? "・信心 " + confZh : ""}
+      <span class="go"><a class="detail" href="${d.page}">詳細</a></span></div>
+  </div>`;
+}
+
+function render() {
+  renderSide(); renderChips();
+  let list = DATA.filter(match);
+  if (state.sort === "rec") {
+    list.sort((a, b) => (a.kind === "work") - (b.kind === "work") || yearOf(b) - yearOf(a));
+  } else if (state.sort === "new") {
+    list.sort((a, b) => yearOf(b) - yearOf(a));
+  } else {
+    list.sort((a, b) => yearOf(a) - yearOf(b));
+  }
+  document.getElementById("hits").textContent = list.length + " 件";
+  document.getElementById("grid").innerHTML =
+    list.length ? list.map(card).join("") : '<div class="empty">沒有符合的詞條——換個關鍵字試試。</div>';
+}
+
+document.getElementById("side").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  state.kind = b.dataset.k; render();
+});
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  state.mag = b.dataset.m; render();
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById("clear").addEventListener("click", () => {
+  state.kind = "all"; state.mag = "all"; state.q = "";
+  document.getElementById("q").value = ""; render();
+});
+document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+render();
+</script>
+</body>
+</html>
